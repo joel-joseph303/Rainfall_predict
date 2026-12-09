@@ -72,7 +72,7 @@ TIMEZONE = "Asia/Kolkata"
 FORECAST_MODEL = "ecmwf_ifs025"
 
 # Rain classification threshold
-RAINFALL_THRESHOLD = 1.0
+RAINFALL_THRESHOLD = 2.5
 
 # Number of recent days requested from Open-Meteo
 RECENT_DAYS = 16
@@ -227,9 +227,7 @@ current_date = pd.Timestamp.now(
 ).tz_localize(None).normalize()
 
 
-target_date = (
-    current_date + pd.Timedelta(days=1)
-)
+target_date = current_date
 
 
 print(
@@ -1707,7 +1705,7 @@ if (
 
 elif (
     rain_probability >= 0.50
-    or predicted_rainfall >= 1.0
+    or predicted_rainfall >= RAINFALL_THRESHOLD
 ):
 
     planning_risk = "MEDIUM"

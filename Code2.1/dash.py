@@ -107,7 +107,7 @@ LONGITUDE = 76.125
 # RAINFALL SETTINGS
 # ============================================================
 
-RAIN_THRESHOLD = 1.0
+RAIN_THRESHOLD = 2.5
 
 
 # ============================================================
@@ -1771,7 +1771,7 @@ tab1, tab2, tab3, tab4 = st.tabs(
 with tab1:
 
     st.subheader(
-        "Select Forecast Date (Next 7 Days)"
+        "Select Forecast Date (Today + Next 7 Days)"
     )
 
     today = (
@@ -1782,19 +1782,19 @@ with tab1:
         .tz_localize(None)
     )
 
-    tomorrow = (
+    last_forecast_date = (
         today +
-        pd.Timedelta(days=1)
+        pd.Timedelta(days=7)
     )
 
     prediction_date = st.date_input(
         "Prediction date",
 
-        value=tomorrow.date(),
+        value=today.date(),
 
-        min_value=tomorrow.date(),
+        min_value=today.date(),
 
-        max_value=(tomorrow + pd.Timedelta(days=6)).date(),
+        max_value=last_forecast_date.date(),
     )
 
     prediction_date = pd.Timestamp(
@@ -2402,7 +2402,7 @@ with tab4:
         - C = 0.01
         - class_weight = balanced
         - Probability threshold = 67%
-        - Rain threshold = 1.0 mm
+        - Rain threshold = 2.5 mm
 
         ### Regression
 

@@ -83,9 +83,11 @@ X = df[features]
 # TARGETS
 # ============================================================
 
+RAIN_THRESHOLD = 2.5
+
 # Classification target
 df["rain_class"] = (
-    df["target_rainfall"] >= 1.0
+    df["target_rainfall"] >= RAIN_THRESHOLD
 ).astype(int)
 
 y_class = df["rain_class"]
@@ -231,7 +233,7 @@ model_info = {
     "min_samples_leaf": 2,
     "min_samples_split": 2,
 
-    "rainfall_threshold_mm": 1.0,
+    "rainfall_threshold_mm": RAIN_THRESHOLD,
 
     "regression_mae": 0.5786,
     "regression_rmse": 0.8945,

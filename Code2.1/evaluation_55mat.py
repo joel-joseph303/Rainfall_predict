@@ -65,7 +65,7 @@ OUTPUT_FILE = (
 VALIDATION_START = "2025-01-01"
 VALIDATION_END = "2025-12-30"
 
-RAIN_THRESHOLD = 1.0
+RAIN_THRESHOLD = 2.5
 
 
 # ============================================================
